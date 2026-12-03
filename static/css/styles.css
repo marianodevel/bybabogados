@@ -1,5 +1,7 @@
 /* styles.css */
 :root {
+  color-scheme: dark;
+
   /* Color system */
   --MARRON: #6c552b;
   --DORADO: #dba854;
@@ -29,12 +31,12 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: no-preference) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
   }
 }
 
@@ -45,7 +47,7 @@ body {
   line-height: 1.7;
   padding-top: var(--nav-height);
 
-  /* FONDO */
+  /* Fondo */
   background:
     radial-gradient(
       circle,
@@ -56,8 +58,41 @@ body {
   background-color: var(--AZUL);
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
+  background-attachment: scroll;
   background-repeat: no-repeat;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body {
+    background-attachment: fixed;
+  }
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--DORADO);
+  color: var(--AZUL);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.skip-link:not(:focus-visible) {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
 }
 
 :focus-visible {
@@ -65,9 +100,24 @@ body {
   outline-offset: 4px;
 }
 
+.container :focus-visible,
+.card :focus-visible {
+  outline-color: var(--MARRON);
+}
+
+section:focus:not(:focus-visible) {
+  outline: none;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
 p {
   margin-bottom: var(--spacing-sm);
   max-width: 70ch;
+  text-wrap: pretty;
 }
 
 h1,
@@ -78,47 +128,68 @@ h3 {
   line-height: 1.2;
   font-weight: 700;
   margin-bottom: var(--spacing-sm);
+  text-wrap: balance;
 }
 
-/* Navigation Fixed */
-nav {
+h2 {
+  font-size: clamp(1.85rem, 1.45rem + 1.5vw, 2.8rem);
+}
+
+/* Fixed Header & Navigation */
+.site-header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: var(--nav-height);
+  min-block-size: var(--nav-height);
+  padding-block-start: env(safe-area-inset-top);
   background-color: rgba(13, 22, 33, 0.95);
   z-index: 1000;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: var(--spacing-md);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  transition: height 0.3s ease;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-nav a {
+.site-header nav {
+  scroll-target-group: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem var(--spacing-md);
+  padding: 0.5rem var(--spacing-sm);
+  width: 100%;
+}
+
+.site-header nav a {
   color: var(--CAMEL);
   text-decoration: none;
   padding: 0.5rem 1rem;
+  border: 1px solid transparent;
   border-radius: 4px;
-  transition: all 0.3s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
   font-size: 1rem;
   font-weight: 600;
 }
 
-nav a:hover,
-nav a.active {
+.site-header nav a:hover,
+.site-header nav a:is(:target-current, .target-current) {
   background-color: rgba(219, 168, 84, 0.15);
   color: var(--DORADO);
-  border: 1px solid var(--DORADO);
+  border-color: var(--DORADO);
 }
 
 /* Sections */
 section {
   min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100dvh - var(--nav-height));
   padding: var(--spacing-xl) var(--spacing-md);
+  scroll-margin-top: calc(var(--nav-height) + 0.5rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -136,18 +207,30 @@ section {
 /* Hero */
 #inicio {
   text-align: center;
-  background: transparent !important;
-  background-image: none !important;
+  background: transparent;
   box-shadow: none;
 }
 
 #inicio h1 {
-  font-size: 3.5rem;
+  font-size: clamp(2.6rem, 1.8rem + 3.2vw, 5.5rem);
+  line-height: 1.1;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
   font-weight: 700;
 }
 
+.hero-subtitle {
+  display: block;
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.5rem);
+  line-height: 1.25;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
 /* Button */
+.CTA {
+  text-align: center;
+}
+
 .button {
   display: inline-block;
   background-color: var(--DORADO);
@@ -156,9 +239,12 @@ section {
   padding: 0.8rem 2.5rem;
   border-radius: 4px;
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 700;
   font-family: var(--font-secondary);
-  transition: all 0.3s ease;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
   cursor: pointer;
   margin-top: var(--spacing-md);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
@@ -171,15 +257,27 @@ section {
   background-color: #eec170;
   border-color: #eec170;
   color: var(--AZUL);
-  transform: translateY(-2px);
   box-shadow: 0 6px 15px rgba(219, 168, 84, 0.4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition:
+      transform 0.25s ease,
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .button:hover {
+    transform: translateY(-2px);
+  }
 }
 
 /* --- ESTILO GLASS LIMPIO (Unified) --- */
 .container,
 .card {
-  /* Fondo sólido con ligera transparencia para nitidez total */
-  background-color: rgba(254, 254, 218, 0.9);
+  background-color: rgba(254, 254, 218, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 8px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
@@ -191,7 +289,20 @@ section {
   width: 100%;
 }
 
-/* Services Grid */
+.container h3,
+.card h3 {
+  color: var(--MARRON);
+}
+
+.container ul {
+  padding-left: 1.25rem;
+  margin-bottom: var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Services & Convenios Grid */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
@@ -204,16 +315,29 @@ section {
   flex-direction: column;
   gap: var(--spacing-sm);
   transition:
-    transform 0.3s ease,
-    background-color 0.3s,
-    box-shadow 0.3s;
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .card:hover {
-  transform: translateY(-5px);
   background-color: rgba(254, 254, 218, 0.98);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
   border-color: rgba(255, 255, 255, 0.8);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition:
+      transform 0.3s ease,
+      background-color 0.3s ease,
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+  }
 }
 
 .card h3 {
@@ -248,11 +372,17 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s ease;
+  display: block;
 }
 
-.card:hover .card_image img {
-  transform: scale(1.05);
+@media (prefers-reduced-motion: no-preference) {
+  .card_image img {
+    transition: transform 0.6s ease;
+  }
+
+  .card:hover .card_image img {
+    transform: scale(1.05);
+  }
 }
 
 /* --- CONTACT STYLES (REFINED HIERARCHY) --- */
@@ -270,9 +400,9 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-width: 0;
 }
 
-/* Estilo general para items de contacto */
 .contact-info {
   margin-bottom: 0.5rem;
 }
@@ -285,7 +415,8 @@ section {
   text-decoration: none;
   font-size: 1.2rem;
   font-weight: 400;
-  transition: color 0.2s;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
 }
 
 .contact-info a:hover {
@@ -298,58 +429,86 @@ section {
   flex-shrink: 0;
 }
 
-/* Nota pequeña debajo de WhatsApp */
+/* Nota pequeña debajo de WhatsApp y Urgencias */
 .note {
-  font-size: 0.85rem;
-  opacity: 0.7;
-  margin-top: -0.5rem; /* Pegado al item superior */
-  margin-bottom: 0; /* Sin espacio extra abajo */
-  margin-left: 2.8rem;
+  font-size: 0.875rem;
+  color: var(--GRIS);
+  margin-top: -0.25rem;
+  margin-bottom: 0.75rem;
+  margin-left: 2.75rem;
   font-style: italic;
+}
+
+.urgencies .note {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
 }
 
 /* Dirección (Separación visual) */
 .address-item {
-  margin-top: 1.5rem; /* Separa lo físico de lo digital */
+  margin-top: 1.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(13, 22, 33, 0.05); /* Separador sutil opcional */
+  border-top: 1px solid rgba(13, 22, 33, 0.1);
 }
 
 /* Etiquetas de sección (Redes) */
 .section-label {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   text-transform: uppercase;
   letter-spacing: 1px;
   font-weight: 700;
-  color: var(--DORADO); /* Contraste elegante */
+  color: var(--MARRON);
   margin-top: 2rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .social-media {
   display: flex;
   flex-direction: row;
-  gap: 1.5rem;
+  gap: 1rem;
   margin-bottom: 2rem;
 }
 
-.social-media img {
-  width: 2rem;
-  height: 2rem;
-  transition: transform 0.2s;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
-  opacity: 0.9;
+.social-media a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 6px;
 }
 
-.social-media img:hover {
-  transform: scale(1.15);
+.social-media img {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  opacity: 0.92;
+  transition: opacity 0.2s ease;
+}
+
+.social-media a:hover img,
+.social-media a:focus-visible img {
   opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .social-media img {
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .social-media a:hover img,
+  .social-media a:focus-visible img {
+    transform: scale(1.12);
+  }
 }
 
 /* Urgencias (Bloque final destacado) */
 .urgencies {
   margin-top: auto;
-  border-top: 1px solid rgba(13, 22, 33, 0.1);
+  border-top: 1px solid rgba(13, 22, 33, 0.12);
   padding-top: 1.5rem;
 }
 
@@ -365,17 +524,24 @@ section {
   gap: 12px;
   color: inherit;
   text-decoration: none;
-  transition: opacity 0.2s;
+  transition: opacity 0.2s ease;
 }
 
 .phone-wrapper a:hover {
   opacity: 0.8;
 }
 
+.phone-wrapper img {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+}
+
 .highlight {
   font-size: 1.4rem;
   font-weight: 700;
   color: #000;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Imagen Contacto (Split + B&W) */
@@ -396,7 +562,9 @@ section {
   display: block;
   filter: grayscale(100%) contrast(1.1);
   opacity: 0.9;
-  transition: all 0.5s ease;
+  transition:
+    filter 0.5s ease,
+    opacity 0.5s ease;
 }
 
 .contact-image:hover img {
@@ -408,6 +576,7 @@ section {
 footer {
   background-color: rgba(13, 22, 33, 0.95);
   padding: var(--spacing-lg);
+  padding-block-end: calc(var(--spacing-lg) + env(safe-area-inset-bottom));
   text-align: center;
   border-top: 1px solid var(--DORADO);
   display: flex;
@@ -418,9 +587,32 @@ footer {
   width: 100%;
 }
 
+footer p {
+  margin-bottom: 0;
+}
+
 footer .barra img {
   max-width: 150px;
   height: auto;
+  display: block;
+}
+
+/* Forced Colors (Windows High Contrast) */
+@media (forced-colors: active) {
+  .site-header,
+  .container,
+  .card,
+  footer {
+    border: 1px solid CanvasText;
+  }
+
+  .site-header nav a:is(:target-current, .target-current) {
+    border: 2px solid Highlight;
+  }
+
+  .button {
+    border: 2px solid ButtonText;
+  }
 }
 
 /* Media Queries */
@@ -428,30 +620,22 @@ footer .barra img {
   section {
     padding: 6rem var(--spacing-md);
   }
-
-  #inicio h1 {
-    font-size: 5.5rem;
-    line-height: 1.1;
-  }
-
-  h2 {
-    font-size: 2.8rem;
-  }
 }
 
 @media (max-width: 768px) {
   :root {
-    --nav-height: 60px;
+    --nav-height: 64px;
     --spacing-lg: 1.5rem;
   }
 
-  nav {
-    gap: 0.5rem;
+  .site-header nav {
+    gap: 0.25rem 0.5rem;
+    padding: 0.4rem 0.5rem;
   }
 
-  nav a {
+  .site-header nav a {
     font-size: 0.9rem;
-    padding: 0.4rem 0.6rem;
+    padding: 0.35rem 0.6rem;
   }
 
   .cards-grid {
@@ -472,12 +656,13 @@ footer .barra img {
     order: -1;
   }
 
-  #inicio h1 {
-    font-size: 3rem;
-  }
-
   .container,
   .card {
     padding: var(--spacing-md);
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 0.75rem;
   }
 }

@@ -3,41 +3,66 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d1621" />
 
-    <title>Briamonte y Bustos | Abogados en Río Gallegos, Santa Cruz</title>
+    <title>Abogados en Río Gallegos, Santa Cruz | Briamonte y Bustos</title>
     <meta
       name="description"
-      content="Estudio Jurídico Briamonte y Bustos. Abogados especialistas en Derecho de Familia, Civil, Administrativo y Penal en Río Gallegos, Santa Cruz."
+      content="Estudio Jurídico Briamonte y Bustos en Río Gallegos, Santa Cruz. Derecho de Familia, Civil, Administrativo y Penal. Convenios y urgencias 24 hs. Consultanos."
     />
     <meta name="robots" content="index, follow" />
 
-    <link rel="canonical" href="https://tu-dominio.com/" />
+    <link rel="canonical" href="https://bybabogados.com.ar/" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
     <meta
       property="og:title"
-      content="Briamonte y Bustos | Abogados en Río Gallegos"
+      content="Abogados en Río Gallegos, Santa Cruz | Briamonte y Bustos"
     />
     <meta
       property="og:description"
-      content="Asesoramiento legal experto en Derecho de Familia, Civil, Penal y Administrativo. Urgencias 24hs."
+      content="Asesoramiento legal experto en Derecho de Familia, Civil, Administrativo y Penal en Río Gallegos. Convenios institucionales y urgencias 24 hs."
     />
     <meta
       property="og:image"
-      content="https://tu-dominio.com/static/images/estudio.png"
+      content="https://bybabogados.com.ar/static/images/og-image.jpg"
     />
-    <meta property="og:url" content="https://tu-dominio.com/" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Estudio Jurídico Briamonte y Bustos — Abogados en Río Gallegos, Santa Cruz"
+    />
+    <meta property="og:url" content="https://bybabogados.com.ar/" />
     <meta property="og:site_name" content="Briamonte y Bustos Abogados" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Abogados en Río Gallegos, Santa Cruz | Briamonte y Bustos"
+    />
+    <meta
+      name="twitter:description"
+      content="Asesoramiento legal en Derecho de Familia, Civil, Administrativo y Penal en Río Gallegos, Santa Cruz. Urgencias 24 hs."
+    />
+    <meta
+      name="twitter:image"
+      content="https://bybabogados.com.ar/static/images/og-image.jpg"
+    />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "LegalService",
+        "@id": "https://bybabogados.com.ar/#legalservice",
         "name": "Briamonte y Bustos Abogados",
-        "image": "https://tu-dominio.com/static/images/logo.png",
-        "@id": "https://bybabogados.com.ar/"
-        "url": "https://bybabogados.com.ar/"
+        "description": "Estudio jurídico en Río Gallegos, Santa Cruz, especializado en Derecho de Familia, Civil, Administrativo y Penal, con convenios institucionales y urgencias 24 hs.",
+        "url": "https://bybabogados.com.ar/",
+        "image": "https://bybabogados.com.ar/static/images/og-image.jpg",
+        "logo": "https://bybabogados.com.ar/static/images/logo.png",
         "telephone": "+5492966410354",
+        "email": "bybabogados@proton.me",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Estrada 245",
@@ -48,9 +73,26 @@
         },
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": "-51.6230",
-          "longitude": "-69.2160"
+          "latitude": -51.623,
+          "longitude": -69.216
         },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Río Gallegos"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Santa Cruz"
+          }
+        ],
+        "knowsAbout": [
+          "Derecho de Familia",
+          "Derecho Civil",
+          "Derecho Administrativo",
+          "Derecho Penal",
+          "Derecho de la Salud"
+        ],
         "sameAs": [
           "https://www.facebook.com/profile.php?id=61575939807453",
           "https://www.instagram.com/briamonteybustos"
@@ -61,7 +103,13 @@
 
     <link rel="icon" type="image/png" href="static/images/logo.png" />
 
-    <link rel="preload" as="image" href="static/images/libros.webp" />
+    <link
+      rel="preload"
+      as="image"
+      href="static/images/libros.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,34 +122,43 @@
     <link rel="stylesheet" href="static/css/styles.css" />
   </head>
   <body>
-    <nav role="navigation">
-      <a href="#inicio" class="active">Inicio</a>
-      <a href="#estudio">Estudio</a>
-      <a href="#servicios_legales">Servicios</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
+    <a href="#contenido-principal" class="skip-link">
+      Saltar al contenido principal
+    </a>
 
-    <main>
-      <section id="inicio">
+    <header class="site-header">
+      <nav aria-label="Principal">
+        <a href="#inicio" class="target-current" aria-current="true">Inicio</a>
+        <a href="#estudio">Estudio</a>
+        <a href="#servicios_legales">Servicios</a>
+        <a href="#convenios">Convenios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main id="contenido-principal">
+      <section id="inicio" tabindex="-1">
         <div class="content">
           <div class="text-content">
-            <h1>Briamonte y Bustos</h1>
-            <h2>Abogados en Santa Cruz</h2>
+            <h1>
+              <span translate="no">Briamonte y Bustos</span>
+              <span class="hero-subtitle">Abogados en Río Gallegos, Santa Cruz</span>
+            </h1>
             <div class="CTA">
               <a
                 href="https://wa.me/5492966410354?text=Hola,%20quisiera%20realizar%20una%20consulta%20legal."
                 target="_blank"
                 class="button"
-                rel="noopener"
+                rel="noopener noreferrer"
               >
-                SOLICITAR ASESORAMIENTO
+                Solicitar asesoramiento
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="estudio">
+      <section id="estudio" tabindex="-1">
         <div class="content">
           <h2>Nuestro Estudio</h2>
           <div class="container">
@@ -124,7 +181,7 @@
         </div>
       </section>
 
-      <section id="servicios_legales">
+      <section id="servicios_legales" tabindex="-1">
         <div class="content">
           <h2>Servicios Legales</h2>
 
@@ -212,9 +269,84 @@
         </div>
       </section>
 
-      <section id="contacto">
+      <section id="convenios" tabindex="-1">
+        <div class="content">
+          <h2>Convenios para Afiliados</h2>
+
+          <div class="container">
+            <p>
+              Trabajamos junto a sindicatos y asociaciones civiles para acercar
+              asesoramiento jurídico de calidad a sus afiliados, en condiciones
+              preferenciales y con atención personalizada.
+            </p>
+          </div>
+
+          <div class="cards-grid">
+            <div class="card">
+              <h3>Consulta Gratuita</h3>
+              <p>
+                Primera consulta jurídica sin cargo para todos los afiliados de
+                instituciones con convenio vigente.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Descuento en Honorarios</h3>
+              <p>
+                Entre 10% y 15% de descuento sobre nuestros aranceles
+                habituales, respetando siempre la ley de aranceles mínimos de
+                Santa Cruz.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Planes de Financiación</h3>
+              <p>
+                Facilidades de pago en cuotas sin interés para afrontar los
+                honorarios de manera accesible.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Atención Prioritaria</h3>
+              <p>
+                Turnos y respuestas ágiles para los afiliados de las
+                instituciones convenidas.
+              </p>
+            </div>
+          </div>
+
+          <div class="container">
+            <h3>Convenios Vigentes</h3>
+            <ul>
+              <li>
+                Asociación Civil Pro Salud — convenio vigente hasta el
+                31/12/2026
+              </li>
+            </ul>
+            <p>
+              Áreas incluidas en los convenios: Amparos, Derecho de Familia,
+              Derecho Civil y Derecho de la Salud.
+            </p>
+          </div>
+
+          <div class="CTA">
+            <a
+              href="https://wa.me/5492966410354?text=Hola,%20quisiera%20consultar%20sobre%20los%20convenios%20institucionales."
+              target="_blank"
+              class="button"
+              rel="noopener noreferrer"
+            >
+              Consultar sobre convenios
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto" tabindex="-1">
         <div class="content">
           <h2>Contacto</h2>
+
           <div class="container">
             <div class="text-container">
               <div class="contact-group">
@@ -222,30 +354,30 @@
                   <a
                     href="https://wa.me/5492966410354"
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener noreferrer"
                   >
                     <img
                       src="static/images/Digital_Glyph_Green.svg"
-                      alt="WhatsApp"
+                      alt=""
+                      aria-hidden="true"
                       width="32"
                       height="32"
+                      loading="lazy"
                     />
                     <span>+54 9 2966 41-0354</span>
                   </a>
                 </div>
-                <p class="note">(solo WhatsApp)</p>
+                <p class="note">(consultas generales solo por WhatsApp)</p>
 
                 <div class="contact-info">
-                  <a
-                    href="mailto:bybabogados@proton.me"
-                    target="_blank"
-                    rel="noopener"
-                  >
+                  <a href="mailto:bybabogados@proton.me">
                     <img
                       src="static/images/email.svg"
-                      alt="Email"
+                      alt=""
+                      aria-hidden="true"
                       width="32"
                       height="32"
+                      loading="lazy"
                     />
                     <span>bybabogados@proton.me</span>
                   </a>
@@ -256,13 +388,15 @@
                 <a
                   href="https://www.google.com/maps/search/?api=1&query=Estrada+245+Rio+Gallegos"
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                 >
                   <img
                     src="static/images/location.svg"
-                    alt="Ubicación Estudio Jurídico"
+                    alt=""
+                    aria-hidden="true"
                     width="32"
                     height="32"
+                    loading="lazy"
                   />
                   <span>Estrada 245 - Río Gallegos</span>
                 </a>
@@ -274,45 +408,56 @@
                   <a
                     href="https://www.facebook.com/profile.php?id=61575939807453"
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener noreferrer"
                     aria-label="Facebook de Briamonte y Bustos"
                   >
                     <img
-                      src="static/images/Facebook_Logo_Primary.png"
-                      alt="Facebook"
+                      src="static/images/Facebook_Logo_Primary.svg"
+                      alt=""
+                      aria-hidden="true"
                       width="40"
                       height="40"
+                      loading="lazy"
                     />
                   </a>
+
                   <a
                     href="https://www.instagram.com/briamonteybustos"
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener noreferrer"
                     aria-label="Instagram de Briamonte y Bustos"
                   >
                     <img
                       src="static/images/Instagram_Glyph_Gradient.svg"
-                      alt="Instagram"
+                      alt=""
+                      aria-hidden="true"
                       width="40"
                       height="40"
+                      loading="lazy"
                     />
                   </a>
                 </div>
               </div>
 
               <div class="urgencies">
-                <p class="urgency-label">Urgencias 24hs:</p>
+                <p class="urgency-label">Urgencias 24&nbsp;hs (solo llamadas):</p>
                 <div class="phone-wrapper">
-                  <a href="tel:+542966410354">
+                  <a href="tel:+5492966410354">
                     <img
                       src="static/images/phone.svg"
-                      alt="Teléfono de urgencias legales"
+                      alt=""
+                      aria-hidden="true"
                       width="32"
                       height="32"
+                      loading="lazy"
                     />
                     <span class="highlight">2966-410354</span>
                   </a>
                 </div>
+                <p class="note">
+                  Mismo número — para urgencias se reciben únicamente llamadas
+                  telefónicas.
+                </p>
               </div>
             </div>
 
@@ -320,6 +465,8 @@
               <img
                 src="static/images/estudio_2.webp"
                 alt="Oficina del estudio jurídico en Río Gallegos"
+                width="1200"
+                height="1600"
                 loading="lazy"
               />
             </div>
@@ -330,14 +477,31 @@
 
     <footer>
       <div class="barra">
-        <img src="static/images/barra.png" alt="" width="150" height="20" />
+        <img
+          src="static/images/barra.png"
+          alt=""
+          aria-hidden="true"
+          width="150"
+          height="23"
+          loading="lazy"
+        />
       </div>
-      <p>© 2024 Briamonte y Bustos Abogados - Río Gallegos, Santa Cruz</p>
+      <p>
+        © 2026 <span translate="no">Briamonte y Bustos</span> Abogados — Río
+        Gallegos, Santa Cruz
+      </p>
       <div class="barra">
-        <img src="static/images/barra.png" alt="" width="150" height="20" />
+        <img
+          src="static/images/barra.png"
+          alt=""
+          aria-hidden="true"
+          width="150"
+          height="23"
+          loading="lazy"
+        />
       </div>
     </footer>
 
-    <script src="static/js/main.js"></script>
+    <script type="module" src="static/js/main.js"></script>
   </body>
 </html>
