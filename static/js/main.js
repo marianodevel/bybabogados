@@ -53,3 +53,32 @@ if (supportsScrollTargetGroup) {
     }
   });
 }
+
+/* Floating WhatsApp button fallback for browsers without container-type: scroll-state */
+const floatingWhatsapp = document.querySelector(".floating-whatsapp");
+const heroSection = document.getElementById("inicio");
+
+if (floatingWhatsapp && heroSection) {
+  if (!CSS.supports("container-type", "scroll-state")) {
+    const heroObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          document.body.classList.toggle("scrolled", !entry.isIntersecting);
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    heroObserver.observe(heroSection);
+  }
+
+  floatingWhatsapp.addEventListener("focusout", (event) => {
+    if (!event.relatedTarget) {
+      const main = document.getElementById("contenido-principal");
+      if (main) {
+        main.setAttribute("tabindex", "-1");
+        main.focus({ preventScroll: true });
+      }
+    }
+  });
+}
